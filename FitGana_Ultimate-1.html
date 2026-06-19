@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FitGana Ultimate</title>
+<style>
+body{font-family:Arial;margin:0;background:#0f172a;color:white}
+header{background:#16a34a;padding:15px;text-align:center}
+nav{position:fixed;bottom:0;width:100%;background:#1e293b;display:flex;justify-content:space-around;padding:10px}
+section{display:none;padding:15px 15px 80px}
+section.active{display:block}
+.card{background:#1e293b;padding:12px;border-radius:12px;margin:10px 0}
+button{background:#22c55e;color:white;border:none;padding:8px 12px;border-radius:8px}
+img{width:180px;height:120px;border-radius:10px}
+</style>
+<script>
+let puntos=0,nivel=1;
+function show(id){
+document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+}
+function ganar(v){
+puntos+=v;
+if(puntos>=100)nivel=2;
+if(puntos>=300)nivel=3;
+if(puntos>=600)nivel=4;
+if(puntos>=1000)nivel=5;
+document.getElementById('puntos').innerText=puntos;
+document.getElementById('nivel').innerText=nivel;
+}
+</script>
+</head>
+<body>
+<header><h1>🏆 FitGana Ultimate</h1></header>
+
+<section id="inicio" class="active">
+<div class="card"><h2>👤 Perfil</h2><p>Nivel: <span id="nivel">1</span></p><p>Puntos: <span id="puntos">0</span></p></div>
+<div class="card"><h2>🔥 Racha</h2><p>12 días</p></div>
+</section>
+
+<section id="entrenos">
+<h2>💪 Peso Corporal</h2>
+<div class="card"><h3>Flexiones</h3><img src="https://via.placeholder.com/180x120?text=Flexiones"><p>3x12</p><button onclick="ganar(50)">Completar</button></div>
+<div class="card"><h3>Sentadillas</h3><img src="https://via.placeholder.com/180x120?text=Sentadillas"><p>3x15</p><button onclick="ganar(50)">Completar</button></div>
+
+<h2>🏋️ Mancuernas</h2>
+<div class="card"><h3>Curl Bíceps</h3><img src="https://via.placeholder.com/180x120?text=Curl"><p>3x12</p><button onclick="ganar(50)">Completar</button></div>
+<div class="card"><h3>Press Militar</h3><img src="https://via.placeholder.com/180x120?text=Press"><p>3x10</p><button onclick="ganar(50)">Completar</button></div>
+</section>
+
+<section id="retos">
+<div class="card"><h2>🎯 Retos</h2><p>50 flexiones +100</p><p>100 sentadillas +150</p></div>
+</section>
+
+<section id="ranking">
+<div class="card"><h2>🏆 Ranking</h2><p>🥇 Carlos</p><p>🥈 Sebastián</p><p>🥉 María</p></div>
+</section>
+
+<section id="recompensas">
+<div class="card"><h2>🎁 Recompensas</h2><p>500 pts = Cupón</p><p>1000 pts = Premio</p></div>
+<div class="card"><h2>🤖 IA</h2><p>Consejo: Mantén buena técnica.</p></div>
+</section>
+
+<nav>
+<button onclick="show('inicio')">Inicio</button>
+<button onclick="show('entrenos')">Entrenar</button>
+<button onclick="show('retos')">Retos</button>
+<button onclick="show('ranking')">Ranking</button>
+<button onclick="show('recompensas')">Premios</button>
+</nav>
+</body>
+</html>
